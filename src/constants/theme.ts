@@ -1,26 +1,161 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+import "@/global.css";
 
-import '@/global.css';
-
-import { Platform } from 'react-native';
+import { Color } from "expo-router";
+import { Platform } from "react-native";
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    // Text
+    text: Platform.select({
+      ios: Color.ios.label,
+      android: Color.android.dynamic.onSurface,
+      default: "#000000",
+    }),
+    textSecondary: Platform.select({
+      ios: Color.ios.secondaryLabel,
+      android: Color.android.dynamic.onSurfaceVariant,
+      default: "#60646C",
+    }),
+    textTertiary: Platform.select({
+      ios: Color.ios.tertiaryLabel,
+      android: Color.android.dynamic.onSurfaceVariant,
+      default: "#9A9DA5",
+    }),
+    placeholder: Platform.select({
+      ios: Color.ios.placeholderText,
+      android: Color.android.dynamic.onSurfaceVariant,
+      default: "#A0A3AB",
+    }),
+
+    // Backgrounds
+    background: Platform.select({
+      ios: Color.ios.systemBackground,
+      android: Color.android.dynamic.surface,
+      default: "#ffffff",
+    }),
+    backgroundElement: Platform.select({
+      ios: Color.ios.secondarySystemBackground,
+      android: Color.android.dynamic.surfaceContainerLow,
+      default: "#F0F0F3",
+    }),
+    backgroundSelected: Platform.select({
+      ios: Color.ios.tertiarySystemBackground,
+      android: Color.android.dynamic.surfaceContainerHigh,
+      default: "#E0E1E6",
+    }),
+    backgroundGrouped: Platform.select({
+      ios: Color.ios.systemGroupedBackground,
+      android: Color.android.dynamic.surfaceContainerLowest,
+      default: "#F2F2F7",
+    }),
+    backgroundGroupedElement: Platform.select({
+      ios: Color.ios.secondarySystemGroupedBackground,
+      android: Color.android.dynamic.surfaceContainer,
+      default: "#FFFFFF",
+    }),
+
+    // Interactive / Accent
+    tint: Platform.select({
+      ios: Color.ios.link,
+      android: Color.android.dynamic.primary,
+      default: "#007AFF",
+    }),
+
+    // Dividers
+    separator: Platform.select({
+      ios: Color.ios.separator,
+      android: Color.android.dynamic.outlineVariant,
+      default: "#C6C6C8",
+    }),
+    separatorOpaque: Platform.select({
+      ios: Color.ios.opaqueSeparator,
+      android: Color.android.dynamic.outline,
+      default: "#C6C6C8",
+    }),
+
+    // Semantic
+    error: Platform.select({
+      ios: Color.ios.systemRed,
+      android: Color.android.dynamic.error,
+      default: "#FF3B30",
+    }),
   },
+
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    // Text
+    text: Platform.select({
+      ios: Color.ios.label,
+      android: Color.android.dynamic.onSurface,
+      default: "#ffffff",
+    }),
+    textSecondary: Platform.select({
+      ios: Color.ios.secondaryLabel,
+      android: Color.android.dynamic.onSurfaceVariant,
+      default: "#B0B4BA",
+    }),
+    textTertiary: Platform.select({
+      ios: Color.ios.tertiaryLabel,
+      android: Color.android.dynamic.onSurfaceVariant,
+      default: "#6E7178",
+    }),
+    placeholder: Platform.select({
+      ios: Color.ios.placeholderText,
+      android: Color.android.dynamic.onSurfaceVariant,
+      default: "#6E7178",
+    }),
+
+    // Backgrounds
+    background: Platform.select({
+      ios: Color.ios.systemBackground,
+      android: Color.android.dynamic.surface,
+      default: "#000000",
+    }),
+    backgroundElement: Platform.select({
+      ios: Color.ios.secondarySystemBackground,
+      android: Color.android.dynamic.surfaceContainerLow,
+      default: "#212225",
+    }),
+    backgroundSelected: Platform.select({
+      ios: Color.ios.tertiarySystemBackground,
+      android: Color.android.dynamic.surfaceContainerHigh,
+      default: "#2E3135",
+    }),
+    backgroundGrouped: Platform.select({
+      ios: Color.ios.systemGroupedBackground,
+      android: Color.android.dynamic.surfaceContainerLowest,
+      default: "#1C1C1E",
+    }),
+    backgroundGroupedElement: Platform.select({
+      ios: Color.ios.secondarySystemGroupedBackground,
+      android: Color.android.dynamic.surfaceContainer,
+      default: "#2C2C2E",
+    }),
+
+    // Interactive / Accent
+    tint: Platform.select({
+      ios: Color.ios.link,
+      android: Color.android.dynamic.primary,
+      default: "#0A84FF",
+    }),
+
+    // Dividers
+    separator: Platform.select({
+      ios: Color.ios.separator,
+      android: Color.android.dynamic.outlineVariant,
+      default: "#38393A",
+    }),
+    separatorOpaque: Platform.select({
+      ios: Color.ios.opaqueSeparator,
+      android: Color.android.dynamic.outline,
+      default: "#48484A",
+    }),
+
+    // Semantic
+    error: Platform.select({
+      ios: Color.ios.systemRed,
+      android: Color.android.dynamic.error,
+      default: "#FF453A",
+    }),
   },
 } as const;
 
@@ -28,26 +163,22 @@ export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
+    sans: "system-ui",
+    serif: "ui-serif",
+    rounded: "ui-rounded",
+    mono: "ui-monospace",
   },
   default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
+    sans: "normal",
+    serif: "serif",
+    rounded: "normal",
+    mono: "monospace",
   },
   web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
+    sans: "var(--font-display)",
+    serif: "var(--font-serif)",
+    rounded: "var(--font-rounded)",
+    mono: "var(--font-mono)",
   },
 });
 
