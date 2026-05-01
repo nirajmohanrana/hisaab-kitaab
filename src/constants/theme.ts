@@ -1,5 +1,3 @@
-import "@/global.css";
-
 import { Color } from "expo-router";
 import { Platform } from "react-native";
 
@@ -173,12 +171,6 @@ export const Fonts = Platform.select({
     serif: "serif",
     rounded: "normal",
     mono: "monospace",
-  },
-  web: {
-    sans: "var(--font-display)",
-    serif: "var(--font-serif)",
-    rounded: "var(--font-rounded)",
-    mono: "var(--font-mono)",
   },
 });
 

@@ -1,7 +1,6 @@
 import { Image } from "expo-image";
-import { SymbolView } from "expo-symbols";
 import { useState } from "react";
-import { Dimensions, StyleSheet, Text, View } from "react-native";
+import { Dimensions, StyleSheet, Text, View, useColorScheme } from "react-native";
 import Animated, { Easing, Keyframe } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
@@ -97,6 +96,12 @@ const glowKeyframe = new Keyframe({
 });
 
 export function AnimatedIcon() {
+  const colorScheme = useColorScheme();
+  const iconSource =
+    colorScheme === "dark"
+      ? require("@/assets/images/ios-icon-dark.png")
+      : require("@/assets/images/ios-icon-light.png");
+
   return (
     <View style={styles.iconContainer}>
       <Animated.View
@@ -117,15 +122,10 @@ export function AnimatedIcon() {
         style={styles.imageContainer}
         entering={logoKeyframe.duration(DURATION)}
       >
-        <SymbolView
+        <Image
           style={styles.image}
-          tintColor="#FFFFFF"
-          name={{
-            ios: "arrow.up.right.square",
-            android: "link",
-            web: "link",
-          }}
-          size={50}
+          source={iconSource}
+          contentFit="contain"
         />
       </Animated.View>
     </View>
@@ -150,8 +150,8 @@ const styles = StyleSheet.create({
     zIndex: 100,
   },
   image: {
-    width: 50,
-    height: 50,
+    width: 56,
+    height: 56,
   },
   background: {
     borderRadius: 40,
