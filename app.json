@@ -8,10 +8,7 @@
     "scheme": "hisaabkitaab",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": {
-        "light": "./assets/images/ios-icon-light.png",
-        "dark": "./assets/images/ios-icon-dark.png"
-      }
+      "icon": "./assets/expo.icon"
     },
     "android": {
       "adaptiveIcon": {
