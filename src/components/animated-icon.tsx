@@ -1,6 +1,7 @@
 import { Image } from "expo-image";
+import { SymbolView } from "expo-symbols";
 import { useState } from "react";
-import { Dimensions, StyleSheet, View } from "react-native";
+import { Dimensions, StyleSheet, Text, View } from "react-native";
 import Animated, { Easing, Keyframe } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
@@ -41,6 +42,21 @@ export function AnimatedSplashOverlay() {
       })}
       style={styles.backgroundSolidColor}
     />
+  );
+}
+
+type AppLoadingScreenProps = {
+  message?: string;
+};
+
+export function AppLoadingScreen({
+  message = "Preparing your app...",
+}: AppLoadingScreenProps) {
+  return (
+    <View style={styles.loadingContainer}>
+      <AnimatedIcon />
+      <Text style={styles.loadingText}>{message}</Text>
+    </View>
   );
 }
 
@@ -101,9 +117,15 @@ export function AnimatedIcon() {
         style={styles.imageContainer}
         entering={logoKeyframe.duration(DURATION)}
       >
-        <Image
+        <SymbolView
           style={styles.image}
-          source={require("@/assets/images/expo-logo.png")}
+          tintColor="#FFFFFF"
+          name={{
+            ios: "arrow.up.right.square",
+            android: "link",
+            web: "link",
+          }}
+          size={50}
         />
       </Animated.View>
     </View>
@@ -128,9 +150,8 @@ const styles = StyleSheet.create({
     zIndex: 100,
   },
   image: {
-    position: "absolute",
-    width: 76,
-    height: 71,
+    width: 50,
+    height: 50,
   },
   background: {
     borderRadius: 40,
@@ -140,8 +161,21 @@ const styles = StyleSheet.create({
     position: "absolute",
   },
   backgroundSolidColor: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: "#208AEF",
     zIndex: 1000,
+  },
+  loadingContainer: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: "#208AEF",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 20,
+  },
+  loadingText: {
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "600",
+    textAlign: "center",
   },
 });

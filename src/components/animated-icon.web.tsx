@@ -1,4 +1,5 @@
 import { Image } from "expo-image";
+import { SymbolView } from "expo-symbols";
 import { StyleSheet, View } from "react-native";
 import Animated, { Easing, Keyframe } from "react-native-reanimated";
 
@@ -78,9 +79,15 @@ export function AnimatedIcon() {
         style={styles.imageContainer}
         entering={logoKeyframe.duration(DURATION)}
       >
-        <Image
+        <SymbolView
           style={styles.image}
-          source={require("@/assets/images/expo-logo.png")}
+          tintColor="#FFFFFF"
+          name={{
+            ios: "arrow.up.right.square",
+            android: "link",
+            web: "link",
+          }}
+          size={50}
         />
       </Animated.View>
     </View>
@@ -111,9 +118,8 @@ const styles = StyleSheet.create({
     height: 128,
   },
   image: {
-    position: "absolute",
-    width: 76,
-    height: 71,
+    width: 50,
+    height: 50,
   },
   background: {
     width: 128,

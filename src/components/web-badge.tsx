@@ -1,4 +1,4 @@
-import { Image } from "expo-image";
+import { SymbolView } from "expo-symbols";
 import { version } from "expo/package.json";
 import React from "react";
 import { StyleSheet, useColorScheme } from "react-native";
@@ -20,14 +20,18 @@ export function WebBadge() {
       >
         v{version}
       </ThemedText>
-      <Image
-        source={
-          scheme === "dark"
-            ? require("@/assets/images/expo-badge-white.png")
-            : require("@/assets/images/expo-badge.png")
-        }
-        style={styles.badgeImage}
-      />
+      <ThemedView style={styles.badgeRow}>
+        <SymbolView
+          tintColor={scheme === "dark" ? "#ffffff" : "#0f172a"}
+          name={{
+            ios: "arrow.up.right.square",
+            android: "link",
+            web: "link",
+          }}
+          size={14}
+        />
+        <ThemedText type="smallBold">Expo</ThemedText>
+      </ThemedView>
     </ThemedView>
   );
 }
@@ -41,8 +45,9 @@ const styles = StyleSheet.create({
   versionText: {
     textAlign: "center",
   },
-  badgeImage: {
-    width: 123,
-    aspectRatio: 123 / 24,
+  badgeRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.one,
   },
 });
