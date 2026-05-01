@@ -8,6 +8,24 @@
       ],
       "@/assets/*": [
         "./assets/*"
+      ],
+      "@db": [
+        "./db/index.ts"
+      ],
+      "@db/*": [
+        "./db/*"
+      ],
+      "@db/query": [
+        "./db/query/index.ts"
+      ],
+      "@db/query/*": [
+        "./db/query/*"
+      ],
+      "@db/schema": [
+        "./db/schema/index.ts"
+      ],
+      "@db/schema/*": [
+        "./db/schema/*"
       ]
     }
   },
