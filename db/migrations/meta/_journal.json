@@ -8,6 +8,13 @@
       "when": 1777651827466,
       "tag": "0000_eager_butterfly",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1777794346305,
+      "tag": "0001_add_transaction_date",
+      "breakpoints": true
     }
   ]
 }

@@ -7,6 +7,9 @@ export const incomeRecords = sqliteTable("income_records", {
   description: text("description"),
   amount: integer("amount").notNull(),
   date: integer("date").notNull(),
+  transactionDate: integer("transaction_date")
+    .notNull()
+    .$defaultFn(() => Date.now()),
   notes: text("notes"),
   categoryId: integer("category_id")
     .notNull()
@@ -19,6 +22,7 @@ export const incomeRecords = sqliteTable("income_records", {
     .notNull(),
 }, (table) => [
   index("income_records_date_idx").on(table.date),
+  index("income_records_transaction_date_idx").on(table.transactionDate),
   index("income_records_category_id_idx").on(table.categoryId),
   index("income_records_account_id_idx").on(table.accountId),
 ]);
@@ -26,5 +30,14 @@ export const incomeRecords = sqliteTable("income_records", {
 export type IncomeRecord = typeof incomeRecords.$inferSelect;
 export type NewIncomeRecord = typeof incomeRecords.$inferInsert;
 export type UpdateIncomeRecord = Partial<
-  Pick<NewIncomeRecord, "description" | "amount" | "date" | "notes" | "categoryId" | "accountId">
+  Pick<
+    NewIncomeRecord,
+    | "description"
+    | "amount"
+    | "date"
+    | "transactionDate"
+    | "notes"
+    | "categoryId"
+    | "accountId"
+  >
 >;

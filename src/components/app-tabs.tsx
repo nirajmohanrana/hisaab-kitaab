@@ -23,10 +23,12 @@ export default function AppTabs() {
         />
       </NativeTabs.Trigger>
 
-      {/* EXPLORE */}
-      <NativeTabs.Trigger name="explore">
-        <NativeTabs.Trigger.Label>Explore</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="safari.fill" md="explore" />
+      <NativeTabs.Trigger name="accounts">
+        <NativeTabs.Trigger.Label>Accounts</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf="banknote.fill" // iOS (SF Symbols)
+          md="account_balance" // Android (Material)
+        />
       </NativeTabs.Trigger>
     </NativeTabs>
   );
