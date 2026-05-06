@@ -7,9 +7,15 @@
     "reset-project": "node ./scripts/reset-project.js",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "db:check": "drizzle-kit check",
+    "db:export": "drizzle-kit export",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node -e \"console.log('expo-sqlite: migrations run when the app starts (useMigrations in src/app/_layout.tsx). After schema edits: npm run db:generate, then open the app.');\"",
+    "db:up": "drizzle-kit up"
   },
   "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
     "@react-navigation/bottom-tabs": "^7.15.5",
     "@react-navigation/elements": "^2.9.10",
     "@react-navigation/native": "^7.1.33",
@@ -22,6 +28,7 @@
     "expo-glass-effect": "~55.0.10",
     "expo-image": "~55.0.9",
     "expo-linking": "~55.0.14",
+    "expo-localization": "~55.0.13",
     "expo-router": "~55.0.13",
     "expo-splash-screen": "~55.0.19",
     "expo-sqlite": "^55.0.15",
@@ -38,6 +45,7 @@
     "react-native-worklets": "0.7.4"
   },
   "devDependencies": {
+    "@libsql/client": "^0.17.3",
     "@types/react": "~19.2.2",
     "drizzle-kit": "^0.31.10",
     "eslint": "^9.39.4",

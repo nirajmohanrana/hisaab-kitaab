@@ -6,3 +6,5 @@ const expoDb = SQLite.openDatabaseSync("kitaab.db", {
   enableChangeListener: true,
 });
 export const db = drizzle(expoDb, { schema });
+
+export * from "./money";

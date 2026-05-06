@@ -4,7 +4,7 @@ import {
   ThemeProvider,
 } from "@react-navigation/native";
 import * as SplashScreen from "expo-splash-screen";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Text, View, useColorScheme } from "react-native";
 
 import { AppLoadingScreen } from "@/components/animated-icon";
@@ -12,21 +12,46 @@ import AppTabs from "@/components/app-tabs";
 import { useMigrations } from "drizzle-orm/expo-sqlite/migrator";
 import { db } from "../../db/index";
 import migrations from "../../db/migrations/migrations";
+import { seedCategoriesFromCsv } from "../../db/seed";
 
 void SplashScreen.preventAutoHideAsync();
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
   const { success, error } = useMigrations(db, migrations);
+  const [seedReady, setSeedReady] = useState(false);
+  const [seedError, setSeedError] = useState<Error | null>(null);
+
+  useEffect(() => {
+    if (!success) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        await seedCategoriesFromCsv();
+      } catch (e) {
+        if (!cancelled) {
+          setSeedError(e instanceof Error ? e : new Error(String(e)));
+        }
+      } finally {
+        if (!cancelled) setSeedReady(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [success]);
+
+  const fatalError = error ?? seedError;
+  const appReady = success && seedReady && !seedError;
 
   useEffect(() => {
     if (!success && !error) return;
-    void SplashScreen.hideAsync();
-  }, [success, error]);
+    if (fatalError || appReady) void SplashScreen.hideAsync();
+  }, [success, error, fatalError, appReady]);
 
   return (
     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-      {error ? (
+      {fatalError ? (
         <View
           style={{
             flex: 1,
@@ -36,11 +61,11 @@ export default function TabLayout() {
           }}
         >
           <Text style={{ fontSize: 18, fontWeight: "700", marginBottom: 8 }}>
-            Migration failed
+            {error ? "Migration failed" : "Setup failed"}
           </Text>
-          <Text style={{ textAlign: "center" }}>{error.message}</Text>
+          <Text style={{ textAlign: "center" }}>{fatalError.message}</Text>
         </View>
-      ) : success ? (
+      ) : appReady ? (
         <AppTabs />
       ) : (
         <AppLoadingScreen message="Setting up your database..." />

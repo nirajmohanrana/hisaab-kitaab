@@ -6,23 +6,27 @@ import {
   text,
 } from "drizzle-orm/sqlite-core";
 
-export const expenseCategories = sqliteTable("expense_categories", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
-  name: text("name").notNull(),
-  description: text("description"),
+export const expenseCategories = sqliteTable(
+  "expense_categories",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    name: text("name").notNull(),
+    description: text("description"),
 
-  parentId: integer("parent_id").references(
-    (): AnySQLiteColumn => expenseCategories.id,
-  ),
+    parentId: integer("parent_id").references(
+      (): AnySQLiteColumn => expenseCategories.id,
+    ),
 
-  budget: integer("budget").notNull(),
-  createdAt: integer("created_at")
-    .$defaultFn(() => Date.now())
-    .notNull(),
-}, (table) => [
-  index("expense_categories_parent_id_idx").on(table.parentId),
-  index("expense_categories_name_idx").on(table.name),
-]);
+    budget: integer("budget").notNull(),
+    createdAt: integer("created_at")
+      .$defaultFn(() => Date.now())
+      .notNull(),
+  },
+  (table) => [
+    index("expense_categories_parent_id_idx").on(table.parentId),
+    index("expense_categories_name_idx").on(table.name),
+  ],
+);
 
 export type ExpenseCategory = typeof expenseCategories.$inferSelect;
 export type NewExpenseCategory = typeof expenseCategories.$inferInsert;
