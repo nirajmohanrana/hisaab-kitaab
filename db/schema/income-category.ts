@@ -18,6 +18,7 @@ export const incomeCategories = sqliteTable(
     ),
 
     expectedAmount: integer("expected_amount").notNull(),
+    icon: text("icon").notNull().default("income"),
     createdAt: integer("created_at")
       .$defaultFn(() => Date.now())
       .notNull(),
@@ -33,6 +34,6 @@ export type NewIncomeCategory = typeof incomeCategories.$inferInsert;
 export type UpdateIncomeCategory = Partial<
   Pick<
     NewIncomeCategory,
-    "name" | "description" | "parentId" | "expectedAmount"
+    "name" | "description" | "parentId" | "expectedAmount" | "icon"
   >
 >;

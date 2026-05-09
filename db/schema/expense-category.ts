@@ -18,6 +18,7 @@ export const expenseCategories = sqliteTable(
     ),
 
     budget: integer("budget").notNull(),
+    icon: text("icon").notNull().default("expense"),
     createdAt: integer("created_at")
       .$defaultFn(() => Date.now())
       .notNull(),
@@ -31,5 +32,5 @@ export const expenseCategories = sqliteTable(
 export type ExpenseCategory = typeof expenseCategories.$inferSelect;
 export type NewExpenseCategory = typeof expenseCategories.$inferInsert;
 export type UpdateExpenseCategory = Partial<
-  Pick<NewExpenseCategory, "name" | "description" | "parentId" | "budget">
+  Pick<NewExpenseCategory, "name" | "description" | "parentId" | "budget" | "icon">
 >;

@@ -19,6 +19,8 @@ export const accounts = sqliteTable("accounts", {
   initialAmount: integer("initial_amount").notNull(),
   currentBalance: integer("current_balance").notNull(),
 
+  icon: text("icon").notNull().default("wallet"),
+
   createdAt: integer("created_at")
     .$defaultFn(() => Date.now())
     .notNull(),
@@ -33,5 +35,5 @@ export const accounts = sqliteTable("accounts", {
 export type Account = typeof accounts.$inferSelect;
 export type NewAccount = typeof accounts.$inferInsert;
 export type UpdateAccount = Partial<
-  Pick<NewAccount, "name" | "typeId" | "initialAmount" | "currentBalance" | "updatedAt">
+  Pick<NewAccount, "name" | "typeId" | "initialAmount" | "currentBalance" | "icon" | "updatedAt">
 >;

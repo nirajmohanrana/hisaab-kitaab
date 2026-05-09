@@ -6,5 +6,11 @@ module.exports = defineConfig([
   expoConfig,
   {
     ignores: ["dist/*"],
-  }
+  },
+  {
+    files: ["**/*.ts", "**/*.tsx"],
+    rules: {
+      "import/namespace": "off",
+    },
+  },
 ]);

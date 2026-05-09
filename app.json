@@ -6,6 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "hisaabkitaab",
+    "backgroundColor": "#1B1B1D",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"

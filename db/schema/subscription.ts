@@ -9,6 +9,7 @@ export const subscriptions = sqliteTable("subscriptions", {
   description: text("description"),
   status: text("status", { enum: subscriptionStatuses }).notNull(),
   amount: integer("amount").notNull(),
+  icon: text("icon").notNull().default("subscription"),
   createdAt: integer("created_at")
     .$defaultFn(() => Date.now())
     .notNull(),
@@ -20,5 +21,5 @@ export const subscriptions = sqliteTable("subscriptions", {
 export type Subscription = typeof subscriptions.$inferSelect;
 export type NewSubscription = typeof subscriptions.$inferInsert;
 export type UpdateSubscription = Partial<
-  Pick<NewSubscription, "name" | "description" | "status" | "amount">
+  Pick<NewSubscription, "name" | "description" | "status" | "amount" | "icon">
 >;

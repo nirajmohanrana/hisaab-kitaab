@@ -1,40 +1,121 @@
-import { NativeTabs } from "expo-router/unstable-native-tabs";
+import { Ionicons } from "@expo/vector-icons";
+import { Tabs, useRouter } from "expo-router";
 import React from "react";
-import { useColorScheme } from "react-native";
 
-import { Colors } from "@/constants/theme";
+import { Radii, Spacing } from "@/constants/theme";
+import { useTheme } from "@/hooks/use-theme";
+import { Pressable } from "react-native";
 
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === "unspecified" ? "light" : scheme];
+  const theme = useTheme();
+  const router = useRouter();
+  const toNavColor = (color: unknown) => color as string;
 
   return (
-    <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}
+    <Tabs
+      screenOptions={{
+        headerShown: true,
+        tabBarShowLabel: false,
+        tabBarStyle: {
+          backgroundColor: toNavColor(theme.tabBarBackground),
+          borderRadius: Radii.xlarge,
+          position: "absolute",
+          overflow: "hidden",
+        },
+        tabBarActiveTintColor: toNavColor(theme.tabBarActiveTint),
+        tabBarInactiveTintColor: toNavColor(theme.tabBarInactiveTint),
+        tabBarActiveBackgroundColor: toNavColor(theme.tabBarActiveBackground),
+        headerRight: () => (
+          <Pressable
+            onPress={() => router.push("/settings")}
+            style={{ marginRight: Spacing.three }}
+            accessibilityLabel="Open settings"
+          >
+            <Ionicons name="settings-outline" size={24} color={theme.text} />
+          </Pressable>
+        ),
+        headerStyle: {
+          backgroundColor: toNavColor(theme.background),
+        },
+        headerTintColor: toNavColor(theme.text),
+        sceneStyle: {
+          backgroundColor: toNavColor(theme.background),
+        },
+        animation: "fade",
+      }}
     >
-      {/* HOME */}
-      <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          sf="house.fill" // iOS (SF Symbols)
-          md="home" // Android (Material)
-        />
-      </NativeTabs.Trigger>
-
-      <NativeTabs.Trigger name="accounts">
-        <NativeTabs.Trigger.Label>Accounts</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          sf="banknote.fill" // iOS (SF Symbols)
-          md="account_balance" // Android (Material)
-        />
-      </NativeTabs.Trigger>
-
-      <NativeTabs.Trigger name="settings">
-        <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="gearshape.fill" md="settings" />
-      </NativeTabs.Trigger>
-    </NativeTabs>
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: "Home",
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons
+              name={focused ? "home" : "home-outline"}
+              size={24}
+              color={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="accounts"
+        options={{
+          title: "Accounts",
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons
+              name={focused ? "wallet" : "wallet-outline"}
+              size={24}
+              color={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="subscriptions"
+        options={{
+          title: "Subscriptions",
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons
+              name={focused ? "card" : "card-outline"}
+              size={24}
+              color={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="categories"
+        options={{
+          title: "Categories",
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons
+              name={focused ? "shapes" : "shapes-outline"}
+              size={24}
+              color={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          href: null,
+          title: "Settings",
+          tabBarStyle: { display: "none" },
+          headerLeft: () => (
+            <Pressable onPress={() => router.back()}>
+              <Ionicons
+                name="arrow-back-outline"
+                size={24}
+                color={theme.text}
+                paddingLeft={Spacing.three}
+                paddingRight={Spacing.two}
+              />
+            </Pressable>
+          ),
+          headerRight: () => null,
+        }}
+      />
+    </Tabs>
   );
 }

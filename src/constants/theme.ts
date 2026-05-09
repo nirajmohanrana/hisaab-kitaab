@@ -3,156 +3,207 @@ import { Platform } from "react-native";
 
 export const Colors = {
   light: {
-    // Text
     text: Platform.select({
       ios: Color.ios.label,
       android: Color.android.dynamic.onSurface,
-      default: "#000000",
+      default: Color.ios.label,
     }),
     textSecondary: Platform.select({
       ios: Color.ios.secondaryLabel,
       android: Color.android.dynamic.onSurfaceVariant,
-      default: "#60646C",
+      default: Color.ios.secondaryLabel,
     }),
     textTertiary: Platform.select({
       ios: Color.ios.tertiaryLabel,
       android: Color.android.dynamic.onSurfaceVariant,
-      default: "#9A9DA5",
+      default: Color.ios.tertiaryLabel,
     }),
     placeholder: Platform.select({
       ios: Color.ios.placeholderText,
       android: Color.android.dynamic.onSurfaceVariant,
-      default: "#A0A3AB",
+      default: Color.ios.placeholderText,
     }),
-
-    // Backgrounds
     background: Platform.select({
       ios: Color.ios.systemBackground,
       android: Color.android.dynamic.surface,
-      default: "#ffffff",
+      default: Color.ios.systemBackground,
     }),
     backgroundElement: Platform.select({
       ios: Color.ios.secondarySystemBackground,
       android: Color.android.dynamic.surfaceContainerLow,
-      default: "#F0F0F3",
+      default: Color.ios.secondarySystemBackground,
     }),
     backgroundSelected: Platform.select({
       ios: Color.ios.tertiarySystemBackground,
       android: Color.android.dynamic.surfaceContainerHigh,
-      default: "#E0E1E6",
+      default: Color.ios.tertiarySystemBackground,
     }),
     backgroundGrouped: Platform.select({
       ios: Color.ios.systemGroupedBackground,
       android: Color.android.dynamic.surfaceContainerLowest,
-      default: "#F2F2F7",
+      default: Color.ios.systemGroupedBackground,
     }),
     backgroundGroupedElement: Platform.select({
       ios: Color.ios.secondarySystemGroupedBackground,
       android: Color.android.dynamic.surfaceContainer,
-      default: "#FFFFFF",
+      default: Color.ios.secondarySystemGroupedBackground,
     }),
-
-    // Interactive / Accent
     tint: Platform.select({
       ios: Color.ios.link,
       android: Color.android.dynamic.primary,
-      default: "#007AFF",
+      default: Color.ios.link,
     }),
-
-    // Dividers
+    success: Platform.select({
+      ios: Color.ios.systemGreen,
+      android: Color.android.dynamic.secondary,
+      default: Color.ios.systemGreen,
+    }),
+    accent: Platform.select({
+      ios: Color.ios.systemBlue,
+      android: Color.android.dynamic.primary,
+      default: Color.ios.systemBlue,
+    }),
+    onAccent: Platform.select({
+      ios: Color.ios.systemBackground,
+      android: Color.android.dynamic.onPrimary,
+      default: Color.ios.systemBackground,
+    }),
+    tabBarBackground: Platform.select({
+      ios: Color.ios.secondarySystemBackground,
+      android: Color.android.dynamic.surfaceContainerLow,
+      default: Color.ios.secondarySystemBackground,
+    }),
+    tabBarActiveBackground: Platform.select({
+      ios: Color.ios.tertiarySystemBackground,
+      android: Color.android.dynamic.secondaryContainer,
+      default: Color.ios.tertiarySystemBackground,
+    }),
+    tabBarActiveTint: Platform.select({
+      ios: Color.ios.link,
+      android: Color.android.dynamic.onSecondaryContainer,
+      default: Color.ios.link,
+    }),
+    tabBarInactiveTint: Platform.select({
+      ios: Color.ios.tertiaryLabel,
+      android: Color.android.dynamic.onSurfaceVariant,
+      default: Color.ios.tertiaryLabel,
+    }),
     separator: Platform.select({
       ios: Color.ios.separator,
       android: Color.android.dynamic.outlineVariant,
-      default: "#C6C6C8",
+      default: Color.ios.separator,
     }),
     separatorOpaque: Platform.select({
       ios: Color.ios.opaqueSeparator,
       android: Color.android.dynamic.outline,
-      default: "#C6C6C8",
+      default: Color.ios.opaqueSeparator,
     }),
-
-    // Semantic
     error: Platform.select({
       ios: Color.ios.systemRed,
       android: Color.android.dynamic.error,
-      default: "#FF3B30",
+      default: Color.ios.systemRed,
     }),
   },
-
   dark: {
-    // Text
     text: Platform.select({
       ios: Color.ios.label,
       android: Color.android.dynamic.onSurface,
-      default: "#ffffff",
+      default: Color.ios.label,
     }),
     textSecondary: Platform.select({
       ios: Color.ios.secondaryLabel,
       android: Color.android.dynamic.onSurfaceVariant,
-      default: "#B0B4BA",
+      default: Color.ios.secondaryLabel,
     }),
     textTertiary: Platform.select({
       ios: Color.ios.tertiaryLabel,
       android: Color.android.dynamic.onSurfaceVariant,
-      default: "#6E7178",
+      default: Color.ios.tertiaryLabel,
     }),
     placeholder: Platform.select({
       ios: Color.ios.placeholderText,
       android: Color.android.dynamic.onSurfaceVariant,
-      default: "#6E7178",
+      default: Color.ios.placeholderText,
     }),
-
-    // Backgrounds
     background: Platform.select({
       ios: Color.ios.systemBackground,
       android: Color.android.dynamic.surface,
-      default: "#000000",
+      default: Color.ios.systemBackground,
     }),
     backgroundElement: Platform.select({
       ios: Color.ios.secondarySystemBackground,
       android: Color.android.dynamic.surfaceContainerLow,
-      default: "#212225",
+      default: Color.ios.secondarySystemBackground,
     }),
     backgroundSelected: Platform.select({
       ios: Color.ios.tertiarySystemBackground,
       android: Color.android.dynamic.surfaceContainerHigh,
-      default: "#2E3135",
+      default: Color.ios.tertiarySystemBackground,
     }),
     backgroundGrouped: Platform.select({
       ios: Color.ios.systemGroupedBackground,
       android: Color.android.dynamic.surfaceContainerLowest,
-      default: "#1C1C1E",
+      default: Color.ios.systemGroupedBackground,
     }),
     backgroundGroupedElement: Platform.select({
       ios: Color.ios.secondarySystemGroupedBackground,
       android: Color.android.dynamic.surfaceContainer,
-      default: "#2C2C2E",
+      default: Color.ios.secondarySystemGroupedBackground,
     }),
-
-    // Interactive / Accent
     tint: Platform.select({
       ios: Color.ios.link,
       android: Color.android.dynamic.primary,
-      default: "#0A84FF",
+      default: Color.ios.link,
     }),
-
-    // Dividers
+    success: Platform.select({
+      ios: Color.ios.systemGreen,
+      android: Color.android.dynamic.secondary,
+      default: Color.ios.systemGreen,
+    }),
+    accent: Platform.select({
+      ios: Color.ios.systemBlue,
+      android: Color.android.dynamic.primary,
+      default: Color.ios.systemBlue,
+    }),
+    onAccent: Platform.select({
+      ios: Color.ios.systemBackground,
+      android: Color.android.dynamic.onPrimary,
+      default: Color.ios.systemBackground,
+    }),
+    tabBarBackground: Platform.select({
+      ios: Color.ios.secondarySystemBackground,
+      android: Color.android.dynamic.surfaceContainerLow,
+      default: Color.ios.secondarySystemBackground,
+    }),
+    tabBarActiveBackground: Platform.select({
+      ios: Color.ios.tertiarySystemBackground,
+      android: Color.android.dynamic.secondaryContainer,
+      default: Color.ios.tertiarySystemBackground,
+    }),
+    tabBarActiveTint: Platform.select({
+      ios: Color.ios.link,
+      android: Color.android.dynamic.onSecondaryContainer,
+      default: Color.ios.link,
+    }),
+    tabBarInactiveTint: Platform.select({
+      ios: Color.ios.tertiaryLabel,
+      android: Color.android.dynamic.onSurfaceVariant,
+      default: Color.ios.tertiaryLabel,
+    }),
     separator: Platform.select({
       ios: Color.ios.separator,
       android: Color.android.dynamic.outlineVariant,
-      default: "#38393A",
+      default: Color.ios.separator,
     }),
     separatorOpaque: Platform.select({
       ios: Color.ios.opaqueSeparator,
       android: Color.android.dynamic.outline,
-      default: "#48484A",
+      default: Color.ios.opaqueSeparator,
     }),
-
-    // Semantic
     error: Platform.select({
       ios: Color.ios.systemRed,
       android: Color.android.dynamic.error,
-      default: "#FF453A",
+      default: Color.ios.systemRed,
     }),
   },
 } as const;
@@ -182,6 +233,14 @@ export const Spacing = {
   four: 24,
   five: 32,
   six: 64,
+} as const;
+
+export const Radii = {
+  small: 8,
+  medium: 12,
+  large: 16,
+  xlarge: 20,
+  pill: 999,
 } as const;
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
